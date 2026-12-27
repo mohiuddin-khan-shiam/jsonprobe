@@ -1,0 +1,27 @@
+name: Maintenance Check
+
+on:
+  schedule:
+    - cron: "23 5 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: "3.5"
+      - name: Install dev dependencies
+        run: dart pub get
+      - name: Run analyzer and tests
+        run: |
+          dart analyze --fatal-infos
+          dart test
+      - name: Validate example inference
+        run: |
+          dart run bin/jsonprobe.dart infer examples/users_v1.jsonl --format markdown > /dev/null

@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: "3.5"
+      - name: Install dev dependencies
+        run: dart pub get
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed .
+      - name: Analyze code
+        run: dart analyze --fatal-infos
+      - name: Run unit tests
+        run: dart test
+      - name: Smoke-test CLI on examples
+        run: |
+          dart run bin/jsonprobe.dart infer examples/users_v1.jsonl --format json > /dev/null
+          dart run bin/jsonprobe.dart query examples/users_v1.jsonl '$.address.city' > /dev/null
+          dart run bin/jsonprobe.dart codegen examples/users_v1.jsonl --lang dart --name UserRecord > /dev/null
+          dart run bin/jsonprobe.dart codegen examples/users_v1.jsonl --lang ts --name UserRecord > /dev/null
+          set +e
+          dart run bin/jsonprobe.dart diff examples/users_v1.jsonl examples/users_v2.jsonl --fail-on-breaking > /dev/null
+          code=$?
+          set -e
+          test "$code" -eq 1

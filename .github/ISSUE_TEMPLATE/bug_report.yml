@@ -1,0 +1,24 @@
+name: Bug Report
+description: Report incorrect schema inference, diff classification, query, or codegen output.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproducible Input
+      description: Sample JSON/JSONL and command executed.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: dart_version
+    attributes:
+      label: Dart SDK Version
+      placeholder: e.g. Dart 3.5.0

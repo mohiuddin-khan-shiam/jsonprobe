@@ -1,0 +1,11 @@
+# Dart build and tooling artifacts
+.dart_tool/
+.packages
+build/
+pubspec.lock
+coverage/
+*.iml
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
