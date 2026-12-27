@@ -56,7 +56,8 @@ void main() {
 
     test('throws FormatException on invalid syntax', () {
       expect(() => PathQuery.select(fixture, ''), throwsFormatException);
-      expect(() => PathQuery.select(fixture, r'$.users['), throwsFormatException);
+      expect(
+          () => PathQuery.select(fixture, r'$.users['), throwsFormatException);
       expect(
         () => PathQuery.select(fixture, r'$.users[-1]'),
         throwsFormatException,

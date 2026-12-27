@@ -223,15 +223,14 @@ class SchemaDiffer {
     final added = candidate.types.difference(base.types).toList()
       ..sort((a, b) => a.wireName.compareTo(b.wireName));
     for (final type in added) {
-      final isWidening = type == SchemaType.number &&
-          base.types.contains(SchemaType.integer);
+      final isWidening =
+          type == SchemaType.number && base.types.contains(SchemaType.integer);
       changes.add(
         SchemaChange(
           path: path,
           kind: ChangeKind.typeAdded,
-          severity: isWidening
-              ? ChangeSeverity.nonBreaking
-              : ChangeSeverity.breaking,
+          severity:
+              isWidening ? ChangeSeverity.nonBreaking : ChangeSeverity.breaking,
           message: isWidening
               ? 'Numeric type widened to include number.'
               : 'Type "${type.wireName}" was added.',
@@ -395,9 +394,8 @@ class SchemaDiffer {
           SchemaChange(
             path: childPath,
             kind: ChangeKind.fieldAdded,
-            severity: candReq
-                ? ChangeSeverity.breaking
-                : ChangeSeverity.nonBreaking,
+            severity:
+                candReq ? ChangeSeverity.breaking : ChangeSeverity.nonBreaking,
             message: candReq
                 ? 'Required property "$key" was added.'
                 : 'Optional property "$key" was added.',

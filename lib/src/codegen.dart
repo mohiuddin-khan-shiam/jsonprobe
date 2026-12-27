@@ -29,24 +29,122 @@ class ModelGenerator {
   const ModelGenerator();
 
   static const Set<String> _dartKeywords = <String>{
-    'abstract', 'as', 'assert', 'async', 'await', 'base', 'break', 'case',
-    'catch', 'class', 'const', 'continue', 'covariant', 'default', 'deferred',
-    'do', 'dynamic', 'else', 'enum', 'export', 'extends', 'extension',
-    'external', 'factory', 'false', 'final', 'finally', 'for', 'function',
-    'get', 'hide', 'if', 'implements', 'import', 'in', 'interface', 'is',
-    'late', 'library', 'mixin', 'new', 'null', 'of', 'on', 'operator', 'part',
-    'required', 'rethrow', 'return', 'sealed', 'set', 'show', 'static',
-    'super', 'switch', 'sync', 'this', 'throw', 'true', 'try', 'type',
-    'typedef', 'var', 'void', 'when', 'while', 'with', 'yield',
+    'abstract',
+    'as',
+    'assert',
+    'async',
+    'await',
+    'base',
+    'break',
+    'case',
+    'catch',
+    'class',
+    'const',
+    'continue',
+    'covariant',
+    'default',
+    'deferred',
+    'do',
+    'dynamic',
+    'else',
+    'enum',
+    'export',
+    'extends',
+    'extension',
+    'external',
+    'factory',
+    'false',
+    'final',
+    'finally',
+    'for',
+    'function',
+    'get',
+    'hide',
+    'if',
+    'implements',
+    'import',
+    'in',
+    'interface',
+    'is',
+    'late',
+    'library',
+    'mixin',
+    'new',
+    'null',
+    'of',
+    'on',
+    'operator',
+    'part',
+    'required',
+    'rethrow',
+    'return',
+    'sealed',
+    'set',
+    'show',
+    'static',
+    'super',
+    'switch',
+    'sync',
+    'this',
+    'throw',
+    'true',
+    'try',
+    'type',
+    'typedef',
+    'var',
+    'void',
+    'when',
+    'while',
+    'with',
+    'yield',
   };
 
   static const Set<String> _tsKeywords = <String>{
-    'break', 'case', 'catch', 'class', 'const', 'continue', 'debugger',
-    'default', 'delete', 'do', 'else', 'enum', 'export', 'extends', 'false',
-    'finally', 'for', 'function', 'if', 'import', 'in', 'instanceof',
-    'interface', 'let', 'new', 'null', 'package', 'private', 'protected',
-    'public', 'return', 'static', 'super', 'switch', 'this', 'throw', 'true',
-    'try', 'type', 'typeof', 'var', 'void', 'while', 'with', 'yield',
+    'break',
+    'case',
+    'catch',
+    'class',
+    'const',
+    'continue',
+    'debugger',
+    'default',
+    'delete',
+    'do',
+    'else',
+    'enum',
+    'export',
+    'extends',
+    'false',
+    'finally',
+    'for',
+    'function',
+    'if',
+    'import',
+    'in',
+    'instanceof',
+    'interface',
+    'let',
+    'new',
+    'null',
+    'package',
+    'private',
+    'protected',
+    'public',
+    'return',
+    'static',
+    'super',
+    'switch',
+    'this',
+    'throw',
+    'true',
+    'try',
+    'type',
+    'typeof',
+    'var',
+    'void',
+    'while',
+    'with',
+    'yield',
   };
 
   /// Generates model source code for [root] using [rootName] as the top type.
@@ -143,13 +241,15 @@ class ModelGenerator {
     }
 
     buffer.writeln();
-    buffer.writeln('  factory $className.fromJson(Map<String, Object?> json) {');
+    buffer
+        .writeln('  factory $className.fromJson(Map<String, Object?> json) {');
     if (fields.isEmpty) {
       buffer.writeln('    return const $className();');
     } else {
       buffer.writeln('    return $className(');
       for (final f in fields) {
-        final expr = _dartFromJsonExpr("json['${_escapeSingleQuote(f.jsonKey)}']", f);
+        final expr =
+            _dartFromJsonExpr("json['${_escapeSingleQuote(f.jsonKey)}']", f);
         buffer.writeln('      ${f.name}: $expr,');
       }
       buffer.writeln('    );');
@@ -281,7 +381,9 @@ class ModelGenerator {
 
   String _dartToJsonExpr(_DartField field) {
     if (field.node.isObject) {
-      return field.isNullable ? '${field.name}?.toJson()' : '${field.name}.toJson()';
+      return field.isNullable
+          ? '${field.name}?.toJson()'
+          : '${field.name}.toJson()';
     }
     if (field.node.types.contains(SchemaType.array) &&
         field.node.items != null &&
@@ -289,7 +391,9 @@ class ModelGenerator {
       final mapper = field.node.items!.nullable
           ? 'map((e) => e?.toJson()).toList()'
           : 'map((e) => e.toJson()).toList()';
-      return field.isNullable ? '${field.name}?.$mapper' : '${field.name}.$mapper';
+      return field.isNullable
+          ? '${field.name}?.$mapper'
+          : '${field.name}.$mapper';
     }
     return field.name;
   }
@@ -320,9 +424,8 @@ class ModelGenerator {
         usedNames,
         declarations,
       );
-      final renderedType = prop.nullable && tsType != 'unknown'
-          ? '$tsType | null'
-          : tsType;
+      final renderedType =
+          prop.nullable && tsType != 'unknown' ? '$tsType | null' : tsType;
       final opt = isRequired ? '' : '?';
       final propName = _isSimpleIdent(key) && !_tsKeywords.contains(key)
           ? key
@@ -415,16 +518,13 @@ class ModelGenerator {
   }
 
   static String _toPascalCase(String raw) {
-    final parts = raw
-        .split(RegExp(r'[^A-Za-z0-9]+'))
-        .where((p) => p.isNotEmpty)
-        .toList();
+    final parts =
+        raw.split(RegExp(r'[^A-Za-z0-9]+')).where((p) => p.isNotEmpty).toList();
     if (parts.isEmpty) {
       return 'RootModel';
     }
-    final result = parts
-        .map((p) => '${p[0].toUpperCase()}${p.substring(1)}')
-        .join();
+    final result =
+        parts.map((p) => '${p[0].toUpperCase()}${p.substring(1)}').join();
     if (RegExp(r'^\d').hasMatch(result)) {
       return 'Model$result';
     }
@@ -432,10 +532,8 @@ class ModelGenerator {
   }
 
   static String _sanitizeIdentifier(String raw, Set<String> keywords) {
-    final parts = raw
-        .split(RegExp(r'[^A-Za-z0-9]+'))
-        .where((p) => p.isNotEmpty)
-        .toList();
+    final parts =
+        raw.split(RegExp(r'[^A-Za-z0-9]+')).where((p) => p.isNotEmpty).toList();
     if (parts.isEmpty) {
       return 'field';
     }

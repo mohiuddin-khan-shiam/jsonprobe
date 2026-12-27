@@ -34,10 +34,5 @@ jobs:
           code=$?
           set -e
           test "$code" -eq 1
-      - name: Check formatting (show diff on failure)
-        run: |
-          if ! dart format --output=none --set-exit-if-changed .; then
-            dart format .
-            git diff
-            exit 1
-          fi
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed .

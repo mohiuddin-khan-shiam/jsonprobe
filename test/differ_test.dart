@@ -14,7 +14,8 @@ void main() {
     });
 
     test('classifies optional addition and widening as non-breaking', () {
-      final base = inferrer.inferJsonl('{"id":1,"score":10}\n{"id":2,"score":20}');
+      final base =
+          inferrer.inferJsonl('{"id":1,"score":10}\n{"id":2,"score":20}');
       final cand = inferrer.inferJsonl(
         '{"id":1,"score":10.5,"tier":"pro"}\n{"id":2,"score":20.0}',
       );
